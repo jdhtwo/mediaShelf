@@ -18,9 +18,21 @@ danharding.link (Hostinger, static)  ──fetch──▶  AWS Lambda (Python)  
 
 ## Layout
 
-- `db/schema.sql` — tables, lookup data, the public view and the read-only role
+- `db/schema.sql` — tables and lookup data (public view and read-only role to come)
+- `api/` — the AWS Lambda function (to come)
+- `helper/` — a command-line tool run on your own computer to add entries: looks up
+  title, creators, year, cover and links from public sources, uploads the cover to
+  Amazon S3, and inserts the rows (to come)
+
+## Data sources
+
+Covers and metadata come from Open Library, TMDB, the Cover Art Archive /
+MusicBrainz, the iTunes Search API, and a page's own `og:image`. Copies of covers
+are stored in Amazon S3. Each source's terms (e.g. TMDB attribution) are followed
+on the public page.
 
 ## Secrets
 
-No credentials are stored in this repo. The database connection string lives in
-AWS Systems Manager Parameter Store.
+No credentials are stored in this repo. The API's database connection string lives
+in AWS Systems Manager Parameter Store. The helper reads its keys from a local
+`.env` file, which `.gitignore` keeps out of git.
