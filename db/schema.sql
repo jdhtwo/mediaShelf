@@ -1,5 +1,5 @@
 -- mediaShelf schema (PostgreSQL / Neon)
--- Draft v1. Still to come: the public view and read-only role for the API.
+-- v1. The public view and read-only API login are in api.sql / create_api_role.sh.
 
 ------------------------------------------------------------------------
 -- Lookup tables (add a row to add a new kind of thing)
@@ -152,4 +152,4 @@ CREATE INDEX ON item_links (item_id);
 CREATE INDEX ON creator_links (creator_id);
 CREATE INDEX ON item_shelves (shelf_id);
 
--- TODO: public view + read-only role for the API.
+-- The public read-only surface for the API is in api.sql.

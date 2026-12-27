@@ -18,7 +18,11 @@ danharding.link (Hostinger, static)  ──fetch──▶  AWS Lambda (Python)  
 
 ## Layout
 
-- `db/schema.sql` — tables and lookup data (public view and read-only role to come)
+- `db/schema.sql` — tables and lookup data
+- `db/api.sql` — the `api` schema: views of public items only, readable by the API login
+- `db/create_api_role.sh <branch>` — creates the read-only `mediashelf_api` login on a
+  Neon branch and applies `api.sql` (safe to re-run; sets the password only once)
+- `neon.ts` — Neon project config (used by the Neon CLI)
 - `api/` — the AWS Lambda function (to come)
 - `helper/` — a command-line tool run on your own computer to add entries: looks up
   title, creators, year, cover and links from public sources, uploads the cover to
