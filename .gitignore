@@ -24,3 +24,6 @@ node_modules/
 
 # Neon CLI local context (which branch this folder points at)
 .neon
+
+# Lambda build output
+build/

@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyMediaShelfProdParameters",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:us-east-2:ACCOUNT_ID:parameter/mediashelf/prod/*"
+    },
+    {
+      "Sid": "DecryptParametersViaSsmOnly",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:us-east-2:ACCOUNT_ID:key/SSM_KMS_KEY_ID",
+      "Condition": {
+        "StringEquals": { "kms:ViaService": "ssm.us-east-2.amazonaws.com" }
+      }
+    },
+    {
+      "Sid": "WriteOwnLogsOnly",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": [
+        "arn:aws:logs:us-east-2:ACCOUNT_ID:log-group:/aws/lambda/mediashelf-api",
+        "arn:aws:logs:us-east-2:ACCOUNT_ID:log-group:/aws/lambda/mediashelf-api:*"
+      ]
+    }
+  ]
+}

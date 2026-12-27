@@ -23,7 +23,11 @@ danharding.link (Hostinger, static)  ──fetch──▶  AWS Lambda (Python)  
 - `db/create_api_role.sh <branch>` — creates the read-only `mediashelf_api` login on a
   Neon branch and applies `api.sql` (safe to re-run; sets the password only once)
 - `neon.ts` — Neon project config (used by the Neon CLI)
-- `api/` — the AWS Lambda function (to come)
+- `api/handler.py` — the AWS Lambda function (Python 3.13, arm64): `GET /` returns all public
+  items, shelves and filter lists as JSON. Live at
+  https://t6kqbp433avqt2yg2oecrzhciy0pvyax.lambda-url.us-east-2.on.aws/
+- `infra/` — IAM policies, the one-time AWS setup (`SETUP.md`), and `update_lambda.sh`
+  to ship code changes
 - `helper/` — a command-line tool run on your own computer to add entries: looks up
   title, creators, year, cover and links from public sources, uploads the cover to
   Amazon S3, and inserts the rows (to come)
