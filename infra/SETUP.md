@@ -46,7 +46,7 @@ aws lambda create-function --function-name mediashelf-api \
   --runtime python3.13 --architectures arm64 --handler handler.lambda_handler \
   --role arn:aws:iam::$ACCOUNT_ID:role/mediashelf-api-lambda \
   --zip-file fileb://build/mediashelf-api.zip --memory-size 256 --timeout 10 \
-  --environment 'Variables={DATABASE_URL_PARAM=/mediashelf/prod/database-url}'
+  --environment 'Variables={DATABASE_URL_PARAM=/mediashelf/prod/database-url,COVERS_BASE_URL=https://mediashelf-covers-jdhtwo.s3.us-east-2.amazonaws.com}'
 ```
 
 (Build the zip first with the packaging steps in `infra/update_lambda.sh`.)
@@ -62,3 +62,25 @@ aws lambda add-permission --function-name mediashelf-api --statement-id PublicFu
 aws lambda add-permission --function-name mediashelf-api --statement-id PublicInvokeViaFunctionUrlOnly \
   --action lambda:InvokeFunction --principal '*' --invoked-via-function-url
 ```
+
+## 5. Cover images bucket
+
+Bucket `mediashelf-covers-jdhtwo` (us-east-2). Objects are private by default;
+the bucket policy (`infra/covers-bucket-policy.json`) makes only `covers/*`
+publicly readable, and refuses any request not made over HTTPS. ACLs stay
+disabled (BucketOwnerEnforced) and blocked; default encryption is SSE-S3.
+
+```sh
+aws s3api create-bucket --bucket mediashelf-covers-jdhtwo --region us-east-2 \
+  --create-bucket-configuration LocationConstraint=us-east-2
+# Keep ACLs blocked, but allow the public bucket policy.
+aws s3api put-public-access-block --bucket mediashelf-covers-jdhtwo \
+  --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false
+aws s3api put-bucket-policy --bucket mediashelf-covers-jdhtwo \
+  --policy file://infra/covers-bucket-policy.json
+```
+
+Covers are uploaded as `covers/<item id>.<ext>` with
+`Cache-Control: public, max-age=31536000, immutable`. The API turns each stored
+key into a full address using the function's `COVERS_BASE_URL` setting, so a
+CDN (CloudFront) can be put in front later by changing only that setting.

@@ -26,8 +26,8 @@ danharding.link (Hostinger, static)  ──fetch──▶  AWS Lambda (Python)  
 - `api/handler.py` — the AWS Lambda function (Python 3.13, arm64): `GET /` returns all public
   items, shelves and filter lists as JSON. Live at
   https://t6kqbp433avqt2yg2oecrzhciy0pvyax.lambda-url.us-east-2.on.aws/
-- `infra/` — IAM policies, the one-time AWS setup (`SETUP.md`), and `update_lambda.sh`
-  to ship code changes
+- `infra/` — IAM and S3 bucket policies, the one-time AWS setup (`SETUP.md`), and
+  `update_lambda.sh` to ship code changes
 - `helper/` — a command-line tool run on your own computer to add entries: looks up
   title, creators, year, cover and links from public sources, uploads the cover to
   Amazon S3, and inserts the rows (to come)
@@ -36,7 +36,7 @@ danharding.link (Hostinger, static)  ──fetch──▶  AWS Lambda (Python)  
 
 Covers and metadata come from Open Library, TMDB, the Cover Art Archive /
 MusicBrainz, the iTunes Search API, and a page's own `og:image`. Copies of covers
-are stored in Amazon S3. Each source's terms (e.g. TMDB attribution) are followed
+are stored in Amazon S3 (bucket `mediashelf-covers-jdhtwo`, public read for `covers/*` only). Each source's terms (e.g. TMDB attribution) are followed
 on the public page.
 
 ## Secrets

@@ -23,6 +23,9 @@ import psycopg
 from psycopg.rows import dict_row
 
 PARAM_NAME = os.environ["DATABASE_URL_PARAM"]  # e.g. /mediashelf/prod/database-url
+# Public base address for cover images, e.g. https://<bucket>.s3.us-east-2.amazonaws.com/
+# Kept in config so a CDN can be put in front later without touching the data.
+COVERS_BASE_URL = os.environ.get("COVERS_BASE_URL", "").rstrip("/") + "/"
 
 _ssm = boto3.client("ssm")
 _dsn = None
@@ -66,7 +69,11 @@ def _fetch_all():
         for key, sql in QUERIES.items():
             cur.execute(sql)
             out[key] = cur.fetchall()
-        return out
+    # Turn each stored S3 key (covers/42.jpg) into a full image address.
+    for item in out["items"]:
+        key = item.pop("cover_key", None)
+        item["cover_url"] = COVERS_BASE_URL + key if key and COVERS_BASE_URL != "/" else None
+    return out
 
 
 def _json_default(value):
