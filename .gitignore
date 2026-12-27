@@ -18,3 +18,9 @@ samconfig.toml
 
 # AWS SAM build output
 .aws-sam/
+
+# Node packages for neon.ts
+node_modules/
+
+# Neon CLI local context (which branch this folder points at)
+.neon
