@@ -69,10 +69,16 @@ def _fetch_all():
         for key, sql in QUERIES.items():
             cur.execute(sql)
             out[key] = cur.fetchall()
-    # Turn each stored S3 key (covers/42.jpg) into a full image address.
+    # Turn each stored S3 key (covers/42.jpg) into a full image address. Some
+    # sources (TMDB) are linked rather than copied, so their key is already a URL.
     for item in out["items"]:
         key = item.pop("cover_key", None)
-        item["cover_url"] = COVERS_BASE_URL + key if key and COVERS_BASE_URL != "/" else None
+        if key and key.startswith("https://"):
+            item["cover_url"] = key
+        elif key and COVERS_BASE_URL != "/":
+            item["cover_url"] = COVERS_BASE_URL + key
+        else:
+            item["cover_url"] = None
     return out
 
 

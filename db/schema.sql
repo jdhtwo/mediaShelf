@@ -73,7 +73,8 @@ CREATE TABLE items (
   release_year smallint,
   status       text NOT NULL DEFAULT 'want' REFERENCES statuses(code),
   is_public    boolean NOT NULL DEFAULT true,   -- private items never leave the database
-  cover_key    text,          -- S3 object key of our stored copy, e.g. 'covers/42.jpg'
+  cover_key    text,          -- S3 key of our copy ('covers/42.jpg'), or the source's own https URL
+                              -- for sources whose terms limit caching (TMDB: max 6 months)
   cover_source text,          -- where the cover came from, for attribution: 'openlibrary', 'tmdb', ...
   external_ids jsonb NOT NULL DEFAULT '{}',     -- e.g. {"isbn": "...", "tmdb_id": 123}
   created_at   timestamptz NOT NULL DEFAULT now()
