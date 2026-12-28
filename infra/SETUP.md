@@ -55,7 +55,7 @@ aws lambda create-function --function-name mediashelf-api \
 
 ```sh
 aws lambda create-function-url-config --function-name mediashelf-api --auth-type NONE \
-  --cors 'AllowOrigins=https://danharding.link,AllowMethods=GET,MaxAge=86400'
+  --cors 'AllowOrigins=https://danharding.link,http://localhost:5500,http://127.0.0.1:5500,http://localhost:8000,AllowMethods=GET,MaxAge=86400'
 # Function URLs need both permissions; the second is limited to calls made through the URL.
 aws lambda add-permission --function-name mediashelf-api --statement-id PublicFunctionUrl \
   --action lambda:InvokeFunctionUrl --principal '*' --function-url-auth-type NONE
